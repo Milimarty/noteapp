@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main_nav_graph"
+    app:startDestination="@id/mainPageFragment">
+
+    <fragment
+        tools:layout="@layout/fragment_main_page"
+        android:id="@+id/mainPageFragment"
+        android:name="com.milimarty.note.areas.mainpage.MainPageFragment"
+        android:label="MainPageFragment" />
+</navigation>
