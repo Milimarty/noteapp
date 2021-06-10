@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="textColor" type="color"/>
+    <attr name="noteItemDateTextColor" type="color"/>
+    <attr name="buttonColor" type="color"/>
+</resources>

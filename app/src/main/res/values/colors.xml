@@ -6,5 +6,12 @@
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
+    <!--    app colors  -->
     <color name="white">#FFFFFFFF</color>
+    <color name="white_n200">#F9FAFD</color>
+    <color name="dark_n900">#20222A</color>
+    <color name="blue_n200">#4D5DF2</color>
+    <color name="gray_n600">#9DA0AF</color>
+
+
 </resources>
