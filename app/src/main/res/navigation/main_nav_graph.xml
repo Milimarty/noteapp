@@ -9,5 +9,14 @@
         tools:layout="@layout/fragment_main_page"
         android:id="@+id/mainPageFragment"
         android:name="com.milimarty.note.areas.mainpage.MainPageFragment"
-        android:label="MainPageFragment" />
+        android:label="MainPageFragment" >
+        <action
+            android:id="@+id/action_mainPageFragment_self"
+            app:destination="@id/mainPageFragment" />
+        <argument
+            android:defaultValue="@null"
+            app:nullable="true"
+            android:name="NoteItem"
+            app:argType="com.milimarty.note.db.entities.NoteItemEntity" />
+    </fragment>
 </navigation>

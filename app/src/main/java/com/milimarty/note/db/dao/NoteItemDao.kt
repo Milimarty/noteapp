@@ -16,7 +16,7 @@ interface NoteItemDao {
     @Update
     fun updateNoteItem(noteItem:NoteItemEntity):Int
 
-    @Query("SELECT * FROM note_item WHERE parentId = NULL")
+    @Query("SELECT * FROM note_item WHERE parentId IS NULL")
     fun getRootFolderNoteItemList():PagingSource<Int,NoteItemEntity>
 
     @Query("SELECT * FROM note_item WHERE parentId = :id")
