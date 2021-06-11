@@ -3,7 +3,7 @@ buildscript {
     ext {
         kotlin_version = "1.5.10"
         navigationVersion = '2.3.5'
-        hiltVersion = '2.28.3-alpha'
+        hiltVersion = '2.31-alpha'
     }
     repositories {
         google()
