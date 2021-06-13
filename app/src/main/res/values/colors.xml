@@ -8,10 +8,10 @@
     <color name="black">#FF000000</color>
     <!--    app colors  -->
     <color name="white">#FFFFFFFF</color>
-    <color name="white_n200">#F9FAFD</color>
-    <color name="dark_n900">#20222A</color>
-    <color name="blue_n200">#4D5DF2</color>
-    <color name="gray_n600">#9DA0AF</color>
+    <color name="shark">#20222A</color>
+    <color name="royal_blue">#4D5DF2</color>
+    <color name="santas_gray">#9DA0AF</color>
+    <color name="white_lilac">#F1F2F9</color>
 
 
 </resources>

@@ -1,6 +1,6 @@
 package com.milimarty.note.areas.mainpage.noteitemrecyclerview
 
-import android.annotation.SuppressLint
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.paging.PagingDataAdapter
@@ -9,8 +9,13 @@ import androidx.recyclerview.widget.RecyclerView
 import com.milimarty.note.R
 import com.milimarty.note.databinding.NoteItemCardViewBinding
 import com.milimarty.note.db.entities.NoteItemEntity
+import com.milimarty.note.utils.DateAgo
 
-class MainPageAdapter(private val onItemClickListener: (NoteItemEntity) -> Unit) :
+
+class MainPageAdapter(
+    private val context: Context,
+    private val onItemClickListener: (NoteItemEntity) -> Unit
+) :
     PagingDataAdapter<NoteItemEntity, MainPageAdapter.MainPageViewHolder>(diffUtils) {
 
     companion object {
@@ -51,12 +56,12 @@ class MainPageAdapter(private val onItemClickListener: (NoteItemEntity) -> Unit)
         RecyclerView.ViewHolder(binding.root) {
         init {
             binding.root.setOnClickListener {
-                val position =  bindingAdapterPosition
+                val position = bindingAdapterPosition
                 if (position != RecyclerView.NO_POSITION) {
                     val item = getItem(position)
                     item?.let {
-                        if(it.isFolder)
-                         onItemClickListener(it)
+                        if (it.isFolder)
+                            onItemClickListener(it)
                     }
                 }
             }
@@ -78,6 +83,8 @@ class MainPageAdapter(private val onItemClickListener: (NoteItemEntity) -> Unit)
                     else
                         R.drawable.ic_note
                 )
+                noteItemDescriptionTextView
+                    .text = DateAgo.calculateLastSeen(item.modify_date, context)
                 /**
                  * TODO Date , More
                  */
@@ -86,7 +93,6 @@ class MainPageAdapter(private val onItemClickListener: (NoteItemEntity) -> Unit)
 
 
         }
-
     }
 
 

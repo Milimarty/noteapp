@@ -1,4 +1,14 @@
 <resources>
     <string name="app_name">Note</string>
     <string name="more">more</string>
+    <string name="minute_ago">minutes ago</string>
+    <string name="second_ago">seconds ago</string>
+    <string name="hour_ago">hours ago</string>
+    <string name="year_ago">years ago</string>
+    <string name="month_ago">months ago</string>
+    <string name="week_ago">weeks ago</string>
+    <string name="day_ago">days ago</string>
+    <string name="now">now</string>
+    <string name="remove">Remove</string>
+    <string name="notes">noets</string>
 </resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="144dp"
+    android:layout_height="56dp">
+
+    <TextView
+        android:id="@+id/popup_menu_text_view"
+        style="@style/BlackTextView.M"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        tools:text="@string/remove" />
+
+    <ImageView
+        tools:src="@drawable/ic_delete"
+        android:layout_margin="@dimen/dp_12"
+        android:layout_alignParentEnd="true"
+        android:id="@+id/popup_menu_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        tools:text="@string/remove" />
+
+</RelativeLayout>

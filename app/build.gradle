@@ -95,7 +95,10 @@ dependencies {
      */
     implementation "androidx.fragment:fragment-ktx:$fragment_version"
 
-
+    /**
+     * Animation
+     */
+    implementation "com.mlsdev.animatedrv:library:$mlsdev"
 }
 
 //kapt {

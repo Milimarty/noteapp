@@ -4,4 +4,6 @@
     <attr name="note_item_title_text_color" type="color"/>
     <attr name="note_item_date_text_color" type="color"/>
     <attr name="button_color" type="color"/>
+    <attr name="popup_menu_divider_color" type="color"/>
+    <attr name="main_page_background_color" type="color"/>
 </resources>

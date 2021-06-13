@@ -2,11 +2,11 @@
 <resources>
     <style name="BlackTextView" parent="@android:style/TextAppearance.Widget.TextView">
         <item name="android:textColor">?attr/text_color</item>
-        <item name="android:fontFamily">@font/iran_sans_mobile</item>
+        <item name="android:fontFamily">@font/iran_sans_mobile_medium</item>
     </style>
 
     <style name="BlackTextView.X" >
-        <item name="android:textSize">@dimen/sp_16</item>
+        <item name="android:textSize">@dimen/sp_18</item>
     </style>
 
     <style name="BlackTextView.M" >
@@ -22,7 +22,9 @@
 
     <style name="GrayTextView" parent="@android:style/TextAppearance.Widget.TextView">
         <item name="android:textColor">?attr/note_item_date_text_color</item>
-        <item name="android:fontFamily">@font/iran_sans_mobile</item>
+        <item name="android:fontFamily">@font/iran_sans_mobile_medium</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:gravity">center</item>
     </style>
 
     <style name="GrayTextView.X">

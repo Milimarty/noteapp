@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Note</string>
+    <string name="minute_ago">دقیقه پیش</string>
+    <string name="second_ago">ثانیه پیش</string>
+    <string name="hour_ago">ساعت پیش</string>
+    <string name="year_ago">سال پیش</string>
+    <string name="month_ago">ماه پیش</string>
+    <string name="week_ago">هفته پیش</string>
+    <string name="day_ago">روز پیش</string>
+    <string name="now">هم اکنون</string>
+    <string name="remove">حذف کردن</string>
+    <string name="more">بیشتر</string>
+    <string name="notes">یادداشت ها</string>
+</resources>
