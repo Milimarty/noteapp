@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="350dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/dialog_background"
+    android:clipToPadding="false"
+    android:layoutDirection="rtl"
+    android:orientation="vertical"
+    android:padding="@dimen/dp_16">
+
+    <TextView
+        android:id="@+id/dialog_folder_title_text_view"
+        style="@style/BlackTextView.L"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="start"
+        tools:text="@string/dialog_delete_title" />
+
+    <TextView
+        android:id="@+id/dialog_folder_descriptions_text_view"
+        style="@style/BlackTextView.M"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_16"
+        android:gravity="start"
+        tools:text="@string/dialog_delete_note_description" />
+
+    <EditText
+        android:id="@+id/dialog_folder_edit_title_edit_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_16"
+        android:background="@drawable/edit_text_background"
+        android:fontFamily="@font/iran_sans_mobile_medium"
+        android:gravity="start"
+        android:hint="@string/folder_title"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        android:maxLength="20"
+        android:padding="@dimen/dp_8"
+        android:textColor="?attr/text_color"
+        android:textColorHint="@color/santas_gray"
+        android:textSize="@dimen/sp_16" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="@dimen/dp_16"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/dialog_folder_cancel_button"
+            style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/dp_8"
+            android:fontFamily="@font/iran_sans_mobile"
+            android:text="@string/cancel"
+            android:textSize="@dimen/sp_14" />
+
+        <Button
+            android:id="@+id/dialog_folder_accept_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:fontFamily="@font/iran_sans_mobile"
+            android:textSize="@dimen/sp_14"
+            tools:text="@string/delete" />
+    </LinearLayout>
+
+</LinearLayout>

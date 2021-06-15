@@ -19,10 +19,10 @@ import java.util.*
 )
 @Parcelize
 data class NoteItemEntity(
-    @PrimaryKey(autoGenerate = true) val id: Int=0,
-    val title: String?,
-    val count: Int,
+    @PrimaryKey(autoGenerate = true) var id: Int=0,
+    var title: String,
+    var count: Int,
     val isFolder: Boolean,
-    val modify_date: Date = Date(),
+    var modify_date: Date = Date(),
     val parentId: Int?=null
 ):Parcelable

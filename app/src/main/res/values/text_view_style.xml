@@ -6,7 +6,11 @@
     </style>
 
     <style name="BlackTextView.X" >
-        <item name="android:textSize">@dimen/sp_18</item>
+        <item name="android:textSize">@dimen/sp_20</item>
+    </style>
+
+    <style name="BlackTextView.L" >
+        <item name="android:textSize">@dimen/sp_16</item>
     </style>
 
     <style name="BlackTextView.M" >

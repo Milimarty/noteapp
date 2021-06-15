@@ -8,6 +8,7 @@ import androidx.paging.liveData
 import com.milimarty.note.db.dao.NoteItemDao
 import com.milimarty.note.db.entities.NoteItemEntity
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -17,7 +18,6 @@ const val PARE_PAGE: Int = 10
 
 class MainPageRepository
 @Inject constructor(private val noteItemDao: NoteItemDao) {
-
 
 
     fun getRootFolderNoteItemList() = Pager(
@@ -31,7 +31,7 @@ class MainPageRepository
         }
     ).liveData
 
-    fun getNoteItemListByFolderId(folderId:Int) = Pager(
+    fun getNoteItemListByFolderId(folderId: Int) = Pager(
         config = PagingConfig(
             pageSize = PARE_PAGE,
             maxSize = 80,
@@ -42,9 +42,22 @@ class MainPageRepository
         }
     ).liveData
 
-    fun insertNoteItem(noteItem:NoteItemEntity){
+    fun insertNoteItem(noteItem: NoteItemEntity) {
         CoroutineScope(IO).launch {
             noteItemDao.insertNoteItem(noteItem)
+        }
+    }
+
+
+    fun deleteNoteItem(noteItem: NoteItemEntity) {
+        CoroutineScope(Dispatchers.Default).launch {
+            noteItemDao.deleteNoteItem(noteItem)
+        }
+    }
+
+    fun updateNoteItem(noteItem: NoteItemEntity) {
+        CoroutineScope(Dispatchers.Default).launch {
+            noteItemDao.updateNoteItem(noteItem)
         }
     }
 }

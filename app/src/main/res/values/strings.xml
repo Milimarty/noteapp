@@ -9,6 +9,21 @@
     <string name="week_ago">weeks ago</string>
     <string name="day_ago">days ago</string>
     <string name="now">now</string>
-    <string name="remove">Remove</string>
+    <string name="delete_item">Delete Item</string>
     <string name="notes">noets</string>
+    <string name="delete">delete</string>
+    <string name="cancel">cancel</string>
+    <string name="dialog_delete_title">Delete note</string>
+    <string name="dialog_delete_note_description">-</string>
+    <string name="dialog_delete_folder_description">-</string>
+    <string name="edit_title">Edite Title</string>
+    <string name="folder_title">Folder Title</string>
+    <string name="change_folder_title">Change folder title</string>
+    <string name="new_folder">New folder</string>
+    <string name="set_new_folder_title">Set new folder title</string>
+    <string name="create_new_folder">Create folder</string>
+    <string name="save">Save</string>
+    <string name="fill_edit_title">Fill edit title</string>
+    <string name="note_tittle">Note Tittle</string>
+    <string name="item_count">Item count</string>
 </resources>

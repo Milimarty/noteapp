@@ -5,12 +5,15 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="@dimen/dp_16"
+    android:paddingStart="@dimen/dp_8"
     android:paddingTop="@dimen/dp_4"
-    android:paddingEnd="@dimen/dp_16"
+    android:paddingEnd="@dimen/dp_8"
     android:paddingBottom="@dimen/dp_4">
 
     <androidx.cardview.widget.CardView
+        android:id="@+id/note_item_card_view"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:clickable="true"
         android:layout_width="match_parent"
         android:layout_height="72dp"
         android:layout_marginStart="@dimen/dp_16"
@@ -62,13 +65,13 @@
             </LinearLayout>
 
             <ImageButton
+                android:background="?selectableItemBackgroundBorderless"
                 android:id="@+id/note_item_more_image_button"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="@dimen/sp_12"
-                android:background="@android:color/transparent"
                 android:contentDescription="@string/more"
                 android:src="@drawable/ic_more" />
 

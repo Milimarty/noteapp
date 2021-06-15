@@ -16,7 +16,7 @@ import androidx.room.PrimaryKey
 )
 data class TextNoteEntity(
     @PrimaryKey(autoGenerate = true) val id: Int,
-    val noteItem: Int,
-    val noteText: String,
+    var noteItem: Int,
+    var noteText: String,
 )
 

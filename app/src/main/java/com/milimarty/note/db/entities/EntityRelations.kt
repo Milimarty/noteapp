@@ -14,12 +14,12 @@ data class NoteItemAndParent(
 )
 
 data class NoteItemAndTextNote(
-    @Embedded val noteItemEntity: NoteItemEntity,
+    @Embedded var noteItemEntity: NoteItemEntity,
     @Relation(
         parentColumn = "id",
         entityColumn = "noteItem"
     )
-    val parent: TextNoteEntity
+    var textNoteEntity: TextNoteEntity
 )
 
 

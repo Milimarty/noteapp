@@ -14,7 +14,7 @@ import com.milimarty.note.utils.DateAgo
 
 class MainPageAdapter(
     private val context: Context,
-    private val onItemClickListener: (NoteItemEntity) -> Unit
+    private val noteItemClickListener: NoteItemClickListener
 ) :
     PagingDataAdapter<NoteItemEntity, MainPageAdapter.MainPageViewHolder>(diffUtils) {
 
@@ -55,13 +55,27 @@ class MainPageAdapter(
     inner class MainPageViewHolder(private val binding: NoteItemCardViewBinding) :
         RecyclerView.ViewHolder(binding.root) {
         init {
-            binding.root.setOnClickListener {
+            binding.noteItemMoreImageButton.setOnClickListener { view ->
+                val position = bindingAdapterPosition
+                if (position != RecyclerView.NO_POSITION) {
+                    val item = getItem(position)
+                    item?.let { noteItem ->
+                        noteItemClickListener.onMoreClickListener(noteItem, view)
+                    }
+                }
+            }
+
+
+            binding.noteItemCardView.setOnClickListener {
                 val position = bindingAdapterPosition
                 if (position != RecyclerView.NO_POSITION) {
                     val item = getItem(position)
                     item?.let {
                         if (it.isFolder)
-                            onItemClickListener(it)
+                            noteItemClickListener.onFolderClickListener(it)
+                        else
+                            noteItemClickListener.onNoteClickListener(it)
+
                     }
                 }
             }
@@ -77,17 +91,23 @@ class MainPageAdapter(
                 /**
                  * TODO SHAPE
                  */
+
                 noteItemIconImageView.setBackgroundResource(
                     if (item.isFolder)
                         R.drawable.ic_folder
                     else
                         R.drawable.ic_note
                 )
+
                 noteItemDescriptionTextView
-                    .text = DateAgo.calculateLastSeen(item.modify_date, context)
-                /**
-                 * TODO Date , More
-                 */
+                    .text =
+                    if (!item.isFolder)
+                        DateAgo.calculateLastSeen(item.modify_date, context)
+                    else
+                        String.format(context.getString(R.string.item_count) ,item.count)
+                    /**
+                     * TODO Date , More
+                     */
 
             }
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="WhitEditText" parent="@android:style/Widget.EditText">
+        <item name="android:textColor">?attr/text_color</item>
+        <item name="android:fontFamily">@font/iran_sans_mobile_medium</item>
+        <item name="android:textSize">@dimen/sp_16</item>
+        <item name="android:gravity">start</item>
+        <item name="android:padding">@dimen/dp_8</item>
+        <item name="android:background">@drawable/edit_text_background</item>
+        <item name="android:maxLength">20</item>
+    </style>
+</resources>

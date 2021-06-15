@@ -3,7 +3,7 @@
 
     <style name="BaseToolbar">
         <item name="popupTheme">@style/ThemeOverlay.AppCompat.Light</item>
-        <item name="android:background">?colorPrimary</item>
+        <item name="android:background">?attr/toolbar_background_color</item>
         <item name="titleTextAppearance">@style/BlackTextView.X</item>
     </style>
 </resources>

@@ -18,5 +18,19 @@
             app:nullable="true"
             android:name="NoteItem"
             app:argType="com.milimarty.note.db.entities.NoteItemEntity" />
+        <action
+            android:id="@+id/action_mainPageFragment_to_notePageFragment"
+            app:destination="@id/notePageFragment" />
+    </fragment>
+    <fragment
+        tools:layout="@layout/fragment_note_page"
+        android:id="@+id/notePageFragment"
+        android:name="com.milimarty.note.areas.notepage.NotePageFragment"
+        android:label="NotePageFragment" >
+        <argument
+            android:defaultValue="@null"
+            app:nullable="true"
+            android:name="noteItem"
+            app:argType="com.milimarty.note.db.entities.NoteItemEntity" />
     </fragment>
 </navigation>

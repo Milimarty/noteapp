@@ -29,4 +29,12 @@ class MainPageViewModel
         repository.insertNoteItem(noteItem)
     }
 
+    fun deleteNoteItem(noteItem: NoteItemEntity){
+        repository.deleteNoteItem(noteItem)
+    }
+
+    fun updateNoteItem(noteItem: NoteItemEntity){
+        repository.updateNoteItem(noteItem)
+    }
+
 }

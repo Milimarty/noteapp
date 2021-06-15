@@ -6,4 +6,12 @@
     <attr name="button_color" type="color"/>
     <attr name="popup_menu_divider_color" type="color"/>
     <attr name="main_page_background_color" type="color"/>
+    <attr name="dialog_back_ground_color" type="color"/>
+    <attr name="positive_button_background_color" type="color"/>
+    <attr name="positive_button_text_color" type="color"/>
+    <attr name="negative_button_background_color" type="color"/>
+    <attr name="negative_button_text_color" type="color"/>
+    <attr name="toolbar_background_color" type="color"/>
+    <attr name="fab_background_color" type="color"/>
+    <attr name="note_title_hint_color" type="color"/>
 </resources>

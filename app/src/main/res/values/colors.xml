@@ -11,7 +11,14 @@
     <color name="shark">#20222A</color>
     <color name="royal_blue">#4D5DF2</color>
     <color name="santas_gray">#9DA0AF</color>
+    <color name="white_alpha_20">#95B8ADAD</color>
     <color name="white_lilac">#F1F2F9</color>
+    <color name="dove_gray_alpha_30">#4D717171</color>
+    <color name="gray_50">#D1D4DD</color>
+    #D1D4DD
+
+
+
 
 
 </resources>

@@ -1,15 +1,11 @@
 package com.milimarty.note.areas.mainpage
 
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import android.util.Log
 import android.view.Menu
 import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
-import android.widget.SimpleAdapter
-import android.widget.Toast
-import androidx.appcompat.widget.ListPopupWindow
-import androidx.core.content.ContextCompat
+import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -17,18 +13,18 @@ import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.milimarty.note.MainActivity
 import com.milimarty.note.R
+import com.milimarty.note.areas.dialogs.DeleteItemDialog
+import com.milimarty.note.areas.dialogs.FolderDialog
 import com.milimarty.note.areas.mainpage.noteitemrecyclerview.MainPageAdapter
+import com.milimarty.note.areas.mainpage.noteitemrecyclerview.NoteItemClickListener
 import com.milimarty.note.areas.mainpage.viewmodel.MainPageViewModel
+import com.milimarty.note.customviews.dynamicmenu.DynamicMenu
+import com.milimarty.note.customviews.dynamicmenu.model.DynamicMenuModel
 import com.milimarty.note.databinding.FragmentMainPageBinding
 import com.milimarty.note.db.entities.NoteItemEntity
-import com.milimarty.note.utils.Utils
+import com.milimarty.note.hideBackButton
+import com.milimarty.note.onBackButtonClickListener
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers.IO
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import java.util.*
-import kotlin.collections.ArrayList
 
 
 private const val TAG = "MAIN_PAGE_FRAGMENT"
@@ -54,6 +50,58 @@ class MainPageFragment : Fragment(R.layout.fragment_main_page) {
     private lateinit var mainPageAdapter: MainPageAdapter
 
 
+    /**
+     * init dynamic menu
+     */
+    private val toolbarDynamicMenu: DynamicMenu by lazy {
+        DynamicMenu(
+            listOf(
+                DynamicMenuModel(
+                    requireContext().getString(R.string.delete_item),
+                    R.drawable.ic_delete
+                ),
+                DynamicMenuModel(
+                    requireContext().getString(R.string.edit_title),
+                    R.drawable.ic_edit
+                )
+
+            ),
+            requireContext()
+        ).also { it ->
+            it.setOnItemClickListener { itemId ->
+                when (itemId) {
+                    R.drawable.ic_delete -> {
+                        DeleteItemDialog.create(requireContext()).apply {
+                            show()
+                            setOnDeleteButtonClickListener {
+                                deleteFolder()
+                            }
+                        }
+                    }
+
+                    R.drawable.ic_edit -> {
+                        FolderDialog.create(requireContext(), args.NoteItem?.title).apply {
+                            show()
+                            setOnAcceptClickListener { title ->
+                                updateFolderTitle(title)
+                            }
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+
+    private val mainActivity by lazy {
+        (activity as MainActivity)
+    }
+
+    private val toolbar: Toolbar by lazy {
+        mainActivity.toolbar
+    }
+
+
     private fun setupRecyclerView() {
         mBinding.mainPageNoteItemRecyclerView.apply {
             adapter = mainPageAdapter
@@ -66,101 +114,120 @@ class MainPageFragment : Fragment(R.layout.fragment_main_page) {
         }
     }
 
-    private fun argsIsNull(): Boolean {
-        args.NoteItem ?.let {
-            return false
-        }
-        return true
-    }
-
-
-    val TITLE = "title"
-    val ICON = "icon"
-    private val data: ArrayList<HashMap<String, Any>> = ArrayList()
-
-    private fun addItem(title: String, iconResourceId: Int) {
-        val map = HashMap<String, Any>()
-        map[TITLE] = title
-        map[ICON] = iconResourceId
-        data.add(map)
-    }
-
-    private fun showListMenu(anchor: View) {
-        val popupWindow = ListPopupWindow(requireContext())
-        val adapter = SimpleAdapter(
-            requireContext(),
-            data,
-            R.layout.popup_menu_custom_layout,
-            arrayOf(TITLE, ICON),
-            intArrayOf(R.id.popup_menu_text_view, R.id.popup_menu_icon)
-        ) // The view ids to map the data to
-        popupWindow.anchorView = anchor
-        popupWindow.setAdapter(adapter)
-        popupWindow.width = Utils.dpToPx(144f, requireContext()).toInt()
-//        popupWindow.height = Utils.dpToPx(56f,requireContext()).toInt()
-        popupWindow.setBackgroundDrawable(
-            ContextCompat.getDrawable(
-                requireContext(),
-                R.drawable.custom_popup_background
-            )
-        )
-        popupWindow.setOnItemClickListener { parent, view, position, id ->
-            Log.d(TAG, "$parent $view $position $id")
-            Toast.makeText(requireContext(), id.toString(), Toast.LENGTH_SHORT).show()
-        } // the callback for when a list item is selected
-        popupWindow.show()
-
-        popupWindow.listView!!.setSelector(android.R.color.transparent)
-//        popupWindow.listView!!.setPadding(0, 0, 0, 0)
-        popupWindow.listView!!.dividerHeight = 1000
-        val sage = ColorDrawable(ContextCompat.getColor(requireContext(), R.color.black))
-        popupWindow.listView!!.divider = sage
-
-//        popupWindow.listView!!.divider = ContextCompat.getDrawable(
-//            requireContext(),
-//            R.drawable.list_divider
-//        )
-//        popupWindow.listView!!.divider = ContextCompat(requireContext(),android.R.drawable.list)
-
-    }
-
-
-    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
-        args.NoteItem?:kotlin.run {
-            for (i in 0 until menu.size()) menu.getItem(i).isVisible = false
+    private fun deleteFolder() {
+        args.NoteItem?.let {
+            viewModel.deleteNoteItem(it)
+            findNavController().navigateUp()
         }
 
-
-        super.onCreateOptionsMenu(menu, inflater)
     }
+
+    private fun updateFolderTitle(folderTitle: String) {
+        args.NoteItem?.let {
+            it.title = folderTitle
+            viewModel.updateNoteItem(it)
+            toolbar.title = folderTitle
+        }
+
+    }
+
 
     private fun init() {
+
+
         /**
          * init MainPage  Adapter
          */
-        mainPageAdapter = MainPageAdapter(requireContext()) {
-            val action = MainPageFragmentDirections.actionMainPageFragmentSelf(it)
-            findNavController().navigate(action)
-        }
+        mainPageAdapter = MainPageAdapter(requireContext(), object : NoteItemClickListener {
+            override fun onNoteClickListener(noteItem: NoteItemEntity) {
+                val action = MainPageFragmentDirections.actionMainPageFragmentToNotePageFragment(noteItem)
+                findNavController().navigate(action)
+            }
+
+            override fun onFolderClickListener(noteItem: NoteItemEntity) {
+                val action = MainPageFragmentDirections.actionMainPageFragmentSelf(noteItem)
+                findNavController().navigate(action)
+            }
+
+            override fun onMoreClickListener(noteItem: NoteItemEntity, view: View) {
+                val itemList = arrayListOf(
+                    DynamicMenuModel(
+                        requireContext().getString(R.string.delete_item),
+                        R.drawable.ic_delete
+                    )
+                ).apply {
+                    if (noteItem.isFolder)
+                        add(
+                            DynamicMenuModel(
+                                requireContext().getString(R.string.edit_title),
+                                R.drawable.ic_edit
+                            )
+                        )
+                }
+                DynamicMenu(
+                    itemList,
+                    requireContext()
+                ).also {
+
+                    it.setOnItemClickListener { itemId ->
+                        when (itemId) {
+                            R.drawable.ic_delete -> {
+                                DeleteItemDialog.create(requireContext()).apply {
+                                    show()
+                                    setOnDeleteButtonClickListener {
+                                        viewModel.deleteNoteItem(noteItem)
+                                    }
+                                }
+                            }
+
+                            R.drawable.ic_edit -> {
+                                FolderDialog.create(requireContext(), noteItem.title).apply {
+                                    show()
+                                    setOnAcceptClickListener { title ->
+                                        viewModel.updateNoteItem(noteItem.copy(title = title))
+                                    }
+                                }
+                            }
+                        }
+
+                    }
+
+                }.show(view)
+
+            }
+
+        })
+
 
         viewModel.noteItemList.observe(viewLifecycleOwner) {
-            Log.d(TAG, it.toString())
             mainPageAdapter.submitData(viewLifecycleOwner.lifecycle, it)
         }
 
-        (activity as MainActivity).apply {
-            args.NoteItem?.let {
-                onToolbarBackButtonClickListener{
-                    findNavController().popBackStack()
-                }
-            }?: kotlin.run { hideToolbarBackButton() }
 
+        /**
+         * Set Toolbar properties
+         */
+
+
+        args.NoteItem?.let {
+            toolbar.title = it.title
+            toolbar.onBackButtonClickListener {
+                findNavController().popBackStack()
+            }
+        } ?: kotlin.run {
+            toolbar.title = requireActivity().getString(R.string.notes)
+            toolbar.hideBackButton()
         }
 
 
         setupRecyclerView()
         setHasOptionsMenu(true)
 
+
+        mBinding.floatingActionButton.setOnClickListener {
+            val action = MainPageFragmentDirections.actionMainPageFragmentToNotePageFragment(args.NoteItem)
+            findNavController().navigate(action)
+        }
 
 //        /**
 //         * Loading View
@@ -177,21 +244,21 @@ class MainPageFragment : Fragment(R.layout.fragment_main_page) {
         /**
          * Get ItemList from ViewModel
          */
-        CoroutineScope(IO).launch {
-            repeat(
-                4
-            ) {
-                delay(2000)
-                viewModel.insertNoteItem(
-                    NoteItemEntity(
-                        title = (100..200).random().toString(),
-                        count = it,
-                        modify_date = Date(),
-                        isFolder = it % 2 == 0
-                    )
-                )
-            }
-        }
+//        CoroutineScope(IO).launch {
+//            repeat(
+//                4
+//            ) {
+//                delay(2000)
+//                viewModel.insertNoteItem(
+//                    NoteItemEntity(
+//                        title = (100..200).random().toString(),
+//                        count = it,
+//                        modify_date = Date(),
+//                        isFolder = it % 2 == 0
+//                    )
+//                )
+//            }
+//        }
         viewModel.getNoteItemListByFolderId(args.NoteItem?.id)
     }
 
@@ -201,5 +268,15 @@ class MainPageFragment : Fragment(R.layout.fragment_main_page) {
         super.onDestroy()
     }
 
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        args.NoteItem ?: kotlin.run {
+            for (i in 0 until menu.size()) menu.getItem(i).isVisible = false
+        }
+        super.onCreateOptionsMenu(menu, inflater)
+    }
 
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        toolbarDynamicMenu.show(toolbar)
+        return super.onOptionsItemSelected(item)
+    }
 }

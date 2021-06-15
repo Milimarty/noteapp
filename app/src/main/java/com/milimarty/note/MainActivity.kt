@@ -2,8 +2,7 @@ package com.milimarty.note
 
 import android.os.Bundle
 import android.view.Menu
-import androidx.navigation.NavController
-import androidx.navigation.findNavController
+import androidx.appcompat.widget.Toolbar
 import com.milimarty.note.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -15,32 +14,15 @@ class MainActivity : BaseActivity() {
         get() = _mBinding!!
 
 
+    lateinit var toolbar: Toolbar
+
     private fun initToolbar() {
-        mBinding.baseToolbarLayout.baseToolbarLayout.apply {
-            setSupportActionBar(this)
-            setNavigationIcon(R.drawable.ic_back_arrow)
-            supportActionBar?.let {
-                it.setDisplayHomeAsUpEnabled(false)
-                it.setHomeButtonEnabled(false)
-            }
-        }
+        setSupportActionBar(mBinding.baseToolbarLayout.baseToolbarLayout)
+        toolbar = mBinding.baseToolbarLayout.baseToolbarLayout
     }
 
 
-    fun onToolbarBackButtonClickListener(f: () -> Unit) {
 
-        mBinding.baseToolbarLayout.baseToolbarLayout.apply {
-            setNavigationIcon(R.drawable.ic_back_arrow)
-            setNavigationOnClickListener {
-                f()
-            }
-        }
-
-    }
-
-    fun hideToolbarBackButton() {
-        mBinding.baseToolbarLayout.baseToolbarLayout.navigationIcon =null
-    }
 
     private fun init() {
         initToolbar()

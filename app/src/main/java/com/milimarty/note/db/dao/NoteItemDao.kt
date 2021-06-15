@@ -14,12 +14,18 @@ interface NoteItemDao {
     fun deleteNoteItem(noteItem:NoteItemEntity)
 
     @Update
-    fun updateNoteItem(noteItem:NoteItemEntity):Int
+    fun updateNoteItem(noteItem:NoteItemEntity)
 
-    @Query("SELECT * FROM note_item WHERE parentId IS NULL")
+    @Query("SELECT * FROM note_item WHERE parentId IS NULL ORDER BY modify_date DESC")
     fun getRootFolderNoteItemList():PagingSource<Int,NoteItemEntity>
 
-    @Query("SELECT * FROM note_item WHERE parentId = :id")
+    @Query("SELECT * FROM note_item WHERE parentId = :id ORDER BY modify_date DESC")
     fun getNoteItemListByFolderId(id:Int):PagingSource<Int,NoteItemEntity>
+
+    @Query("SELECT * FROM note_item WHERE parentId = :id")
+    fun getNoteItemByParentId(id:Int):NoteItemEntity
+
+    @Query("DELETE FROM note_item WHERE id = :id")
+    fun deleteByNoteItemId(id:Int)
 
 }

@@ -17,7 +17,7 @@
     <style name="Light" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
 
-        <item name="colorPrimary">@color/white</item>
+        <item name="colorPrimary">@color/royal_blue</item>
         <item name="colorPrimaryVariant">@color/white</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/royal_blue</item>
@@ -29,6 +29,16 @@
         <item name="note_item_title_text_color">@color/black</item>
         <item name="button_color">@color/royal_blue</item>
         <item name="main_page_background_color">@color/white_lilac</item>
+
+        <item name="positive_button_text_color">@color/white</item>
+        <item name="positive_button_background_color">@color/royal_blue</item>
+
+        <item name="negative_button_background_color">@color/white</item>
+        <item name="negative_button_text_color">@color/royal_blue</item>
+        <item name="toolbar_background_color">@color/white</item>
+        <item name="fab_background_color">@color/royal_blue</item>
+        <item name="note_title_hint_color">@color/gray_50</item>
+
 
         <!--        popup menu layout theming   -->
         <item name="popup_menu_divider_color">@color/white_lilac</item>
