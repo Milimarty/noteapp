@@ -12,7 +12,6 @@ import javax.inject.Inject
 class NotePageViewModel @Inject constructor(private val notePageRepository: NotePageRepository) :
     ViewModel(), LifecycleObserver {
 
-    private var job: CompletableJob? = null
 
     fun getTextNoteByNoteItemId(noteItemId: Int) =
         notePageRepository.getTextNoteByNoteItemId(noteItemId)

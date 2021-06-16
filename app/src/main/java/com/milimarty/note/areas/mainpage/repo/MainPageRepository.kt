@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.util.*
 import javax.inject.Inject
 
 
@@ -54,12 +55,24 @@ class MainPageRepository
     fun deleteNoteItem(noteItem: NoteItemEntity) {
         CoroutineScope(Dispatchers.Default).launch {
             noteItemDao.deleteNoteItem(noteItem)
+            noteItem.parentId?.let {
+                updateParent(noteItem)
+            }
         }
     }
 
     fun updateNoteItem(noteItem: NoteItemEntity) {
         CoroutineScope(Dispatchers.Default).launch {
             noteItemDao.updateNoteItem(noteItem)
+        }
+    }
+
+    private fun updateParent(parent: NoteItemEntity): NoteItemEntity {
+
+        return noteItemDao.getNoteItemByParentId(parent.parentId!!).apply {
+            modify_date = Date()
+            count = noteItemDao.getFolderNoteItemsCount(id).toInt()
+            noteItemDao.updateNoteItem(this)
         }
     }
 }

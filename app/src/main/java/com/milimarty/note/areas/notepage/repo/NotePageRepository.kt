@@ -28,7 +28,7 @@ class NotePageRepository @Inject constructor(
             textNoteDao.deleteTextNote(textNote)
             noteItemDao.deleteNoteItem(noteItem)
             noteItem.parentId?.let {
-                updateParent(noteItem, false)
+                updateParent(noteItem)
             }
         }
 
@@ -43,32 +43,30 @@ class NotePageRepository @Inject constructor(
                 noteItem.apply {
                     modify_date = Date()
                     noteItemDao.updateNoteItem(this)
+
                 }
             } else {
                 noteItem.apply {
                     modify_date = Date()
                     id = noteItemDao.insertNoteItem(this).toInt()
                     textNote.noteItem = id
-                    parentId?.let {
-                        updateParent(noteItem)
-                    }
+
 
                 }
+            }
+            noteItem.parentId?.let {
+                updateParent(noteItem)
             }
             textNoteDao.insertTextNote(textNote)
         }
 
     }
 
-    private fun updateParent(parent: NoteItemEntity, countUp: Boolean = true): NoteItemEntity {
+    private fun updateParent(parent: NoteItemEntity): NoteItemEntity {
 
         return noteItemDao.getNoteItemByParentId(parent.parentId!!).apply {
             modify_date = Date()
-            count = if (countUp) {
-                count + 1
-            } else {
-                count - 1
-            }
+            count = noteItemDao.getFolderNoteItemsCount(id).toInt()
             noteItemDao.updateNoteItem(this)
         }
     }

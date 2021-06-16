@@ -114,9 +114,9 @@ class MainPageFragment : Fragment(R.layout.fragment_main_page) {
         mBinding.mainPageNoteItemRecyclerView.apply {
             adapter = mainPageAdapter
                 .withLoadStateHeaderAndFooter(
-                header = MainPageLoadingAdapter(),
-                footer = MainPageLoadingAdapter()
-            )
+                    header = MainPageLoadingAdapter(),
+                    footer = MainPageLoadingAdapter()
+                )
             layoutManager = LinearLayoutManager(context)
 
         }
@@ -311,21 +311,6 @@ class MainPageFragment : Fragment(R.layout.fragment_main_page) {
         /**
          * Get ItemList from ViewModel
          */
-//        CoroutineScope(IO).launch {
-//            repeat(
-//                100
-//            ) {
-//                delay(500)
-//                viewModel.insertNoteItem(
-//                    NoteItemEntity(
-//                        title = (100..200).random().toString(),
-//                        count = it,
-//                        modify_date = Date(),
-//                        isFolder = it % 2 == 0
-//                    )
-//                )
-//            }
-//        }
         viewModel.getNoteItemListByFolderId(args.NoteItem?.id)
     }
 

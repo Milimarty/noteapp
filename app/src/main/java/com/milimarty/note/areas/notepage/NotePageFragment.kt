@@ -56,7 +56,7 @@ class NotePageFragment : Fragment(R.layout.fragment_note_page) {
             textNoteEntity = textNote
         )
     }
-    private var isUpdate:Boolean =false
+    private var isUpdate: Boolean = false
 
     private val mainActivity by lazy {
         (activity as MainActivity)
@@ -75,19 +75,20 @@ class NotePageFragment : Fragment(R.layout.fragment_note_page) {
          */
         viewModel.getTextNoteByNoteItemId(0)
         toolbar.onBackButtonClickListener {
-            if(mBinding.fragmentNoteTitleTextView.text.isEmpty() && mBinding.fragmentNoteNoteTextView.text.isNotEmpty()){
-                Toast.makeText(requireContext(), R.string.fill_edit_title ,Toast.LENGTH_SHORT).show()
+            if (mBinding.fragmentNoteTitleTextView.text.isEmpty() && mBinding.fragmentNoteNoteTextView.text.isNotEmpty()) {
+                Toast.makeText(requireContext(), R.string.fill_edit_title, Toast.LENGTH_SHORT)
+                    .show()
                 return@onBackButtonClickListener
-            }else
+            } else
                 save()
             findNavController().popBackStack()
 
         }
         args.noteItem?.let { item ->
             noteItem = if (item.isFolder)
-                NoteItemEntity(0, "", 0, false, Date(),parentId = item.id)
-            else{
-                isUpdate =true
+                NoteItemEntity(0, "", 0, false, Date(), parentId = item.id)
+            else {
+                isUpdate = true
                 item
             }
 
@@ -99,7 +100,7 @@ class NotePageFragment : Fragment(R.layout.fragment_note_page) {
 
                 }
                 viewModel.getTextNoteByNoteItemId(noteItem.id).observe(viewLifecycleOwner) { note ->
-                    if(note!=null){
+                    if (note != null) {
                         textNote = note
                         fragmentNoteNoteTextView.append(Utils.fromHtml(textNote.noteText))
                     }
@@ -119,8 +120,8 @@ class NotePageFragment : Fragment(R.layout.fragment_note_page) {
         setHasOptionsMenu(true)
 
 
-            mBinding.fragmentNoteNoteTextView.customSelectionActionModeCallback =   NoteActionMenu(mBinding.fragmentNoteNoteTextView,toolbar)
-
+        mBinding.fragmentNoteNoteTextView.customSelectionActionModeCallback =
+            NoteActionMenu(mBinding.fragmentNoteNoteTextView, toolbar)
 
 
     }
@@ -134,16 +135,13 @@ class NotePageFragment : Fragment(R.layout.fragment_note_page) {
 
     }
 
-    override fun onDestroy() {
-        save()
-        super.onDestroy()
-    }
 
     private fun save() {
         if (noteItem.title != mBinding.fragmentNoteTitleTextView.text.toString()
-            || textNote.noteText != mBinding.fragmentNoteNoteTextView.text.toString()
+            || textNote.noteText != Utils.toHtml(
+                mBinding.fragmentNoteNoteTextView.text
+            )
         ) {
-
             noteItem.title = mBinding.fragmentNoteTitleTextView.text.toString()
             textNote.noteText = Utils.toHtml(mBinding.fragmentNoteNoteTextView.text)
 

@@ -3,6 +3,7 @@ package com.milimarty.note.db.dao
 import androidx.paging.PagingSource
 import androidx.room.*
 import com.milimarty.note.db.entities.NoteItemEntity
+import kotlinx.coroutines.selects.select
 
 @Dao
 interface NoteItemDao {
@@ -27,5 +28,7 @@ interface NoteItemDao {
 
     @Query("DELETE FROM note_item WHERE id = :id")
     fun deleteByNoteItemId(id:Int)
+    @Query( "SELECT count(*) FROM note_item WHERE parentId =:id and isFolder = 0")
+    fun getFolderNoteItemsCount(id: Int):Long
 
 }
