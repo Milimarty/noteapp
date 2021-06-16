@@ -17,9 +17,7 @@
         android:layout_height="match_parent"
         android:clipToPadding="false"
         android:paddingTop="@dimen/dp_8"
-        app:layoutAnimation="@anim/layout_animation_from_bottom"
         app:layoutManagerOrientation="vertical"
-        app:layoutManagerReverse="false"
         app:layoutManagerType="linear"
         tools:itemCount="20"
         tools:listitem="@layout/note_item_card_view" />
