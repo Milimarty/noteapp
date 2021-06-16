@@ -16,6 +16,7 @@ class MainPageViewModel
     val noteItemList = searchTextLiveData.switchMap {
         it?.let {
             repository.getNoteItemListByFolderId(it).cachedIn(viewModelScope)
+
         }?: kotlin.run {
             repository.getRootFolderNoteItemList().cachedIn(viewModelScope)
         }

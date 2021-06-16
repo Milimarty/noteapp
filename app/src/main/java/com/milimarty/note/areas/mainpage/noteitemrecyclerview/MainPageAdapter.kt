@@ -94,9 +94,9 @@ class MainPageAdapter(
 
                 noteItemIconImageView.setBackgroundResource(
                     if (item.isFolder)
-                        R.drawable.ic_folder
+                        R.drawable.ic_circle_folder
                     else
-                        R.drawable.ic_note
+                        R.drawable.ic_circle_note
                 )
 
                 noteItemDescriptionTextView

@@ -22,7 +22,7 @@ interface NoteItemDao {
     @Query("SELECT * FROM note_item WHERE parentId = :id ORDER BY modify_date DESC")
     fun getNoteItemListByFolderId(id:Int):PagingSource<Int,NoteItemEntity>
 
-    @Query("SELECT * FROM note_item WHERE parentId = :id")
+    @Query("SELECT * FROM note_item WHERE id = :id")
     fun getNoteItemByParentId(id:Int):NoteItemEntity
 
     @Query("DELETE FROM note_item WHERE id = :id")

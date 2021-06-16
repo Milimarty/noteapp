@@ -1,11 +1,14 @@
 package com.milimarty.note.areas.notepage
 
 import android.os.Bundle
+import android.text.Html
 import android.view.MenuItem
 import android.view.View
+import android.widget.Toast
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.Navigation
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.milimarty.note.MainActivity
@@ -19,7 +22,10 @@ import com.milimarty.note.db.entities.NoteItemAndTextNote
 import com.milimarty.note.db.entities.NoteItemEntity
 import com.milimarty.note.db.entities.TextNoteEntity
 import com.milimarty.note.onBackButtonClickListener
+import com.milimarty.note.utils.NoteActionMenu
+import com.milimarty.note.utils.Utils
 import dagger.hilt.android.AndroidEntryPoint
+import saman.zamani.persiandate.PersianDate
 import java.util.*
 
 
@@ -44,11 +50,13 @@ class NotePageFragment : Fragment(R.layout.fragment_note_page) {
     private lateinit var noteItem: NoteItemEntity
 
     private var textNote = TextNoteEntity(0, 0, "")
-    private val noteItemAndTextNot by lazy {   NoteItemAndTextNote(
-        noteItemEntity = noteItem,
-        textNoteEntity = textNote
-    ) }
-
+    private val noteItemAndTextNot by lazy {
+        NoteItemAndTextNote(
+            noteItemEntity = noteItem,
+            textNoteEntity = textNote
+        )
+    }
+    private var isUpdate:Boolean =false
 
     private val mainActivity by lazy {
         (activity as MainActivity)
@@ -67,28 +75,51 @@ class NotePageFragment : Fragment(R.layout.fragment_note_page) {
          */
         viewModel.getTextNoteByNoteItemId(0)
         toolbar.onBackButtonClickListener {
-            save()
+            if(mBinding.fragmentNoteTitleTextView.text.isEmpty() && mBinding.fragmentNoteNoteTextView.text.isNotEmpty()){
+                Toast.makeText(requireContext(), R.string.fill_edit_title ,Toast.LENGTH_SHORT).show()
+                return@onBackButtonClickListener
+            }else
+                save()
             findNavController().popBackStack()
+
         }
         args.noteItem?.let { item ->
-            noteItem = item
+            noteItem = if (item.isFolder)
+                NoteItemEntity(0, "", 0, false, Date(),parentId = item.id)
+            else{
+                isUpdate =true
+                item
+            }
+
             mBinding.apply {
-                fragmentNoteTitleTextView.append(item.title)
+                fragmentNoteTitleTextView.append(noteItem.title)
+                PersianDate(noteItem.modify_date).let {
+                    fragmentNoteDateTextView.text =
+                        String.format("%d  %s  %d", it.shDay, it.monthName(), it.shYear)
 
-//                fragmentNoteDateTextView.text =
+                }
+                viewModel.getTextNoteByNoteItemId(noteItem.id).observe(viewLifecycleOwner) { note ->
+                    if(note!=null){
+                        textNote = note
+                        fragmentNoteNoteTextView.append(Utils.fromHtml(textNote.noteText))
+                    }
+
+                }
             }
-            viewModel.getTextNoteByNoteItemId(item.id).observe(viewLifecycleOwner) { note ->
-                textNote = note
-                mBinding.fragmentNoteNoteTextView.append(note.noteText)
-            }
-            // TODO CALL AND GET NOTE ITEM TEXT
-            toolbar.title = ""
-
-
         } ?: run {
             noteItem = NoteItemEntity(0, "", 0, false, Date())
+            PersianDate(Date()).let {
+                mBinding.fragmentNoteDateTextView.text =
+                    String.format("%d  %s  %d", it.shDay, it.monthName(), it.shYear)
+
+            }
         }
+
+        toolbar.title = ""
         setHasOptionsMenu(true)
+
+
+            mBinding.fragmentNoteNoteTextView.customSelectionActionModeCallback =   NoteActionMenu(mBinding.fragmentNoteNoteTextView,toolbar)
 
 
 
@@ -112,10 +143,13 @@ class NotePageFragment : Fragment(R.layout.fragment_note_page) {
         if (noteItem.title != mBinding.fragmentNoteTitleTextView.text.toString()
             || textNote.noteText != mBinding.fragmentNoteNoteTextView.text.toString()
         ) {
+
             noteItem.title = mBinding.fragmentNoteTitleTextView.text.toString()
-            textNote.noteText = mBinding.fragmentNoteNoteTextView.text.toString()
+            textNote.noteText = Utils.toHtml(mBinding.fragmentNoteNoteTextView.text)
+
             viewModel.saveNoteItemAndTextNote(
-                noteItemAndTextNot
+                noteItemAndTextNot,
+                isUpdate
             )
         }
 
@@ -152,4 +186,5 @@ class NotePageFragment : Fragment(R.layout.fragment_note_page) {
         }.show(toolbar)
         return super.onOptionsItemSelected(item)
     }
+
 }

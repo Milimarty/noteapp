@@ -3,7 +3,6 @@ package com.milimarty.note.areas.notepage.repo
 import androidx.lifecycle.LiveData
 import com.milimarty.note.db.dao.NoteItemDao
 import com.milimarty.note.db.dao.TextNoteDao
-import com.milimarty.note.db.entities.NoteItemAndParent
 import com.milimarty.note.db.entities.NoteItemAndTextNote
 import com.milimarty.note.db.entities.NoteItemEntity
 import com.milimarty.note.db.entities.TextNoteEntity
@@ -17,35 +16,10 @@ class NotePageRepository @Inject constructor(
 ) {
 
 
-    //    private var job: CompletableJob? = null
     fun getTextNoteByNoteItemId(noteItemId: Int): LiveData<TextNoteEntity> {
         return textNoteDao.getTextNoteByNoteItemId(noteItemId)
-//        return object : LiveData<TextNoteEntity>() {
-//            override fun onActive() {
-//                super.onActive()
-//                CoroutineScope(IO).launch {
-//                    textNoteDao.getTextNoteById(textNoteId)
-//
-//                }
-//            }
-//        }
+
     }
-
-//    fun updateTextNote(textNoteEntity: TextNoteEntity) {
-//        job = Job()
-//        job?.let {
-//            CoroutineScope(Dispatchers.Default + it).launch {
-//                while (it.isActive){
-//                    delay(1000)
-//                    textNoteDao.updateTextNote(textNoteEntity)
-//                }
-//            }
-//        }
-//    }
-
-//    fun closeAllJob() {
-//        job?.complete()
-//    }
 
     fun deleteTextNote(noteItemAndTextNote: NoteItemAndTextNote) {
         val noteItem = noteItemAndTextNote.noteItemEntity
@@ -54,45 +28,46 @@ class NotePageRepository @Inject constructor(
             textNoteDao.deleteTextNote(textNote)
             noteItemDao.deleteNoteItem(noteItem)
             noteItem.parentId?.let {
-                var parent = updateParent(noteItem,false)
-                while (parent.parentId != null) {
-                    parent = updateParent(parent)
-                }
+                updateParent(noteItem, false)
             }
         }
 
 
     }
 
-    fun saveNoteItemAndTextNote(noteItemAndTextNote: NoteItemAndTextNote) {
+    fun saveNoteItemAndTextNote(noteItemAndTextNote: NoteItemAndTextNote, isUpdate: Boolean) {
         val noteItem = noteItemAndTextNote.noteItemEntity
         val textNote = noteItemAndTextNote.textNoteEntity
         CoroutineScope(Dispatchers.IO).launch {
-            noteItem.apply {
-                modify_date = Date()
-                count++
-                id = noteItemDao.insertNoteItem(this).toInt()
-                textNote.noteItem = id
-            }
-            textNoteDao.insertTextNote(textNote)
-            noteItem.parentId?.let {
-                var parent = updateParent(noteItem)
-                while (parent.parentId != null) {
-                    parent = updateParent(parent)
+            if (isUpdate) {
+                noteItem.apply {
+                    modify_date = Date()
+                    noteItemDao.updateNoteItem(this)
+                }
+            } else {
+                noteItem.apply {
+                    modify_date = Date()
+                    id = noteItemDao.insertNoteItem(this).toInt()
+                    textNote.noteItem = id
+                    parentId?.let {
+                        updateParent(noteItem)
+                    }
+
                 }
             }
+            textNoteDao.insertTextNote(textNote)
         }
 
     }
 
-    private fun updateParent(parent: NoteItemEntity,countUp:Boolean =true): NoteItemEntity {
+    private fun updateParent(parent: NoteItemEntity, countUp: Boolean = true): NoteItemEntity {
 
-        return  noteItemDao.getNoteItemByParentId(parent.parentId!!).apply {
+        return noteItemDao.getNoteItemByParentId(parent.parentId!!).apply {
             modify_date = Date()
-            count = if(countUp){
-                count++
-            }else{
-                count--
+            count = if (countUp) {
+                count + 1
+            } else {
+                count - 1
             }
             noteItemDao.updateNoteItem(this)
         }

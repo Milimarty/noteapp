@@ -16,23 +16,15 @@ class NotePageViewModel @Inject constructor(private val notePageRepository: Note
 
     fun getTextNoteByNoteItemId(noteItemId: Int) =
         notePageRepository.getTextNoteByNoteItemId(noteItemId)
-//
-//    fun updateTextNoteItem(textNoteEntity: TextNoteEntity) {
-//        notePageRepository.updateTextNote(textNoteEntity)
-//
-//    }
+
 
     fun deleteTextNote(noteItemAndTextNote: NoteItemAndTextNote) {
         notePageRepository.deleteTextNote(noteItemAndTextNote)
     }
 
-    fun saveNoteItemAndTextNote(noteItemAndTextNote: NoteItemAndTextNote) {
-        notePageRepository.saveNoteItemAndTextNote(noteItemAndTextNote)
+    fun saveNoteItemAndTextNote(noteItemAndTextNote: NoteItemAndTextNote,isUpdate: Boolean) {
+        notePageRepository.saveNoteItemAndTextNote(noteItemAndTextNote, isUpdate)
     }
 
-//    override fun onCleared() {
-//        notePageRepository.closeAllJob()
-//        super.onCleared()
-//
-//    }
+
 }

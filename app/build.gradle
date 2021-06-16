@@ -24,9 +24,9 @@ android {
         javaCompileOptions {
             annotationProcessorOptions {
                 arguments += [
-                        "room.schemaLocation":"$projectDir/schemas".toString(),
-                        "room.incremental":"true",
-                        "room.expandProjection":"true"]
+                        "room.schemaLocation"  : "$projectDir/schemas".toString(),
+                        "room.incremental"     : "true",
+                        "room.expandProjection": "true"]
             }
         }
     }
@@ -57,8 +57,8 @@ dependencies {
 
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
     implementation 'androidx.core:core-ktx:1.5.0'
-    implementation 'androidx.appcompat:appcompat:1.3.0'
-    implementation 'com.google.android.material:material:1.3.0'
+//    implementation 'androidx.appcompat:appcompat:1.3.0'
+    implementation 'com.google.android.material:material:1.4.0-rc01'
     implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'androidx.test.ext:junit:1.1.2'
@@ -100,11 +100,20 @@ dependencies {
      */
     implementation "com.mlsdev.animatedrv:library:$mlsdev"
 
+    /**
+     *  Persian Date Convector
+     */
+    implementation "com.github.samanzamani:PersianDate:$persianDate"
 
-    implementation 'com.github.samanzamani:PersianDate:1.1'
+    /**
+     * fab
+     */
+
+    implementation "com.github.clans:fab:$fab"
+
+    /*
+    * Loading
+    */
+    implementation "com.wang.avi:library:$wangAvi"
 
 }
-
-//kapt {
-//    correctErrorTypes true
-//}

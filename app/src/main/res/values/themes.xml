@@ -15,9 +15,11 @@
     </style>
 
     <style name="Light" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
 
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+        <item name="android:windowLightStatusBar"  tools:targetApi="M">true</item>
         <item name="colorPrimary">@color/royal_blue</item>
+        <item name="colorPrimaryDark">@color/white</item>
         <item name="colorPrimaryVariant">@color/white</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/royal_blue</item>
@@ -39,22 +41,15 @@
         <item name="fab_background_color">@color/royal_blue</item>
         <item name="note_title_hint_color">@color/gray_50</item>
 
-
         <!--        popup menu layout theming   -->
         <item name="popup_menu_divider_color">@color/white_lilac</item>
 
     </style>
-
-
-    <style name="custom_popup_menu" parent="Widget.AppCompat.PopupMenu">
-        <item name="textAppearanceLargePopupMenu">@style/BlackTextView.M</item>
-        <item name="textAppearanceSmallPopupMenu">@style/BlackTextView.S</item>
-        <item name="popupMenuBackground">@drawable/custom_popup_background</item>
-
-        <item   name = "android:listSelector">@android:color/transparent</item>
-<!--        <item name="android:textColor">#ffffff</item>-->
-<!--        <item name="android:itemBackground">#000000</item>-->
-        <item name="android:divider">?attr/popup_menu_divider_color</item>
-        <item name="android:dividerHeight">1dp</item>
+    <style name="Fab" parent="@style/Widget.MaterialComponents.FloatingActionButton">
+        <item name="android:tint">@color/white</item>
+        <item name="srcCompat">@drawable/ic_delete</item>
+        <item name="tint">@color/white</item>
     </style>
+
+
 </resources>

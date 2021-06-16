@@ -34,6 +34,7 @@
         android:textSize="@dimen/sp_20" />
 
     <EditText
+        android:background="@android:color/transparent"
         android:id="@+id/fragment_note_note_text_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -42,6 +43,7 @@
         android:importantForAutofill="no"
         android:inputType="textMultiLine"
         android:padding="@dimen/dp_8"
+        android:hint="@string/note"
         android:textColor="?attr/text_color"
         android:textColorHint="?attr/note_title_hint_color"
         android:textSize="@dimen/sp_14" />

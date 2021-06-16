@@ -10,6 +10,7 @@ import com.milimarty.note.db.entities.NoteItemEntity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Dispatchers.IO
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -38,6 +39,7 @@ class MainPageRepository
             enablePlaceholders = false
         ),
         pagingSourceFactory = {
+
             noteItemDao.getNoteItemListByFolderId(folderId)
         }
     ).liveData

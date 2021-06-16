@@ -26,4 +26,10 @@
     <string name="fill_edit_title">Fill edit title</string>
     <string name="note_tittle">Note Tittle</string>
     <string name="item_count">Item count</string>
+    <string name="note">Note</string>
+    <string name="copy">Copy</string>
+    <string name="paste">Paste</string>
+    <string name="bold">Bold</string>
+    <string name="italic">Italic</string>
+    <string name="note_recycler_view_is_empty">Note Recycler View Is Empty</string>
 </resources>

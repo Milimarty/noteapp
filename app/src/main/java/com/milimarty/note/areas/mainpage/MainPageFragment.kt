@@ -6,16 +6,19 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import androidx.appcompat.widget.Toolbar
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import androidx.paging.LoadState
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.milimarty.note.MainActivity
 import com.milimarty.note.R
 import com.milimarty.note.areas.dialogs.DeleteItemDialog
 import com.milimarty.note.areas.dialogs.FolderDialog
 import com.milimarty.note.areas.mainpage.noteitemrecyclerview.MainPageAdapter
+import com.milimarty.note.areas.mainpage.noteitemrecyclerview.MainPageLoadingAdapter
 import com.milimarty.note.areas.mainpage.noteitemrecyclerview.NoteItemClickListener
 import com.milimarty.note.areas.mainpage.viewmodel.MainPageViewModel
 import com.milimarty.note.customviews.dynamicmenu.DynamicMenu
@@ -25,6 +28,11 @@ import com.milimarty.note.db.entities.NoteItemEntity
 import com.milimarty.note.hideBackButton
 import com.milimarty.note.onBackButtonClickListener
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers.IO
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.util.*
 
 
 private const val TAG = "MAIN_PAGE_FRAGMENT"
@@ -105,10 +113,10 @@ class MainPageFragment : Fragment(R.layout.fragment_main_page) {
     private fun setupRecyclerView() {
         mBinding.mainPageNoteItemRecyclerView.apply {
             adapter = mainPageAdapter
-//                .withLoadStateHeaderAndFooter(
-//                header = NewsLoadingAdapter { newsAdapter.retry() },
-//                footer = NewsLoadingAdapter { newsAdapter.retry() }
-//            )
+                .withLoadStateHeaderAndFooter(
+                header = MainPageLoadingAdapter(),
+                footer = MainPageLoadingAdapter()
+            )
             layoutManager = LinearLayoutManager(context)
 
         }
@@ -136,11 +144,18 @@ class MainPageFragment : Fragment(R.layout.fragment_main_page) {
 
 
         /**
+         * init on button click listener
+         */
+        initListener()
+
+        /**
          * init MainPage  Adapter
          */
         mainPageAdapter = MainPageAdapter(requireContext(), object : NoteItemClickListener {
             override fun onNoteClickListener(noteItem: NoteItemEntity) {
-                val action = MainPageFragmentDirections.actionMainPageFragmentToNotePageFragment(noteItem)
+                val action = MainPageFragmentDirections.actionMainPageFragmentToNotePageFragment(
+                    noteItem
+                )
                 findNavController().navigate(action)
             }
 
@@ -223,17 +238,69 @@ class MainPageFragment : Fragment(R.layout.fragment_main_page) {
         setupRecyclerView()
         setHasOptionsMenu(true)
 
+        mainActivity.onBackPressedClickListener = { onBackPressed() }
 
-        mBinding.floatingActionButton.setOnClickListener {
-            val action = MainPageFragmentDirections.actionMainPageFragmentToNotePageFragment(args.NoteItem)
-            findNavController().navigate(action)
-        }
+
+//        FabMenu(requireContext(),mBinding)
 
 //        /**
 //         * Loading View
 //         */
-//        initLoadState()
+        initLoadState()
 
+    }
+
+    private fun initLoadState() {
+        mainPageAdapter.addLoadStateListener {
+            mBinding.apply {
+                mainPageNoteItemRecyclerView.isVisible =
+                    it.source.refresh is LoadState.Loading
+                mainPageNoteItemRecyclerView.isVisible = it.source.refresh is LoadState.NotLoading
+                recyclerViewIsEmptyRl.isVisible = it.source.refresh is LoadState.Error
+
+                if (it.source.refresh is LoadState.NotLoading && it.append.endOfPaginationReached && mainPageAdapter.itemCount < 1) {
+                    mainPageNoteItemRecyclerView.isVisible = false
+                    recyclerViewIsEmptyRl.isVisible = true
+                } else {
+                    recyclerViewIsEmptyRl.isVisible = false
+
+                }
+
+            }
+        }
+
+    }
+
+    private fun initListener() {
+        mBinding.apply {
+            fragmentMainCreateNoteFab.setOnClickListener {
+                val action = MainPageFragmentDirections.actionMainPageFragmentToNotePageFragment(
+                    args.NoteItem
+                )
+                fragmentMainFabMenu.close(true)
+                findNavController().navigate(action)
+            }
+
+            fragmentMainCreateFolderFab.setOnClickListener {
+                fragmentMainFabMenu.close(true)
+                FolderDialog.create(requireContext()).apply {
+                    show()
+                    setOnAcceptClickListener {
+                        viewModel.insertNoteItem(
+                            NoteItemEntity(
+                                title = it,
+                                count = 0,
+                                modify_date = Date(),
+                                isFolder = true,
+                                parentId = args.NoteItem?.id
+                            )
+                        )
+                    }
+                }
+
+
+            }
+        }
     }
 
 
@@ -246,9 +313,9 @@ class MainPageFragment : Fragment(R.layout.fragment_main_page) {
          */
 //        CoroutineScope(IO).launch {
 //            repeat(
-//                4
+//                100
 //            ) {
-//                delay(2000)
+//                delay(500)
 //                viewModel.insertNoteItem(
 //                    NoteItemEntity(
 //                        title = (100..200).random().toString(),
@@ -278,5 +345,14 @@ class MainPageFragment : Fragment(R.layout.fragment_main_page) {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         toolbarDynamicMenu.show(toolbar)
         return super.onOptionsItemSelected(item)
+    }
+
+    private fun onBackPressed(): Boolean {
+        return if (mBinding.fragmentMainFabMenu.isOpened) {
+            mBinding.fragmentMainFabMenu.close(true)
+            return false
+        } else
+            true
+
     }
 }

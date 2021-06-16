@@ -15,13 +15,12 @@ class MainActivity : BaseActivity() {
 
 
     lateinit var toolbar: Toolbar
+    lateinit var onBackPressedClickListener: () -> Boolean
 
     private fun initToolbar() {
         setSupportActionBar(mBinding.baseToolbarLayout.baseToolbarLayout)
         toolbar = mBinding.baseToolbarLayout.baseToolbarLayout
     }
-
-
 
 
     private fun init() {
@@ -46,6 +45,14 @@ class MainActivity : BaseActivity() {
         return true
     }
 
+
+    override fun onBackPressed() {
+        if (::onBackPressedClickListener.isInitialized) {
+            if (!onBackPressedClickListener.invoke())
+                return
+        }
+        super.onBackPressed()
+    }
 
     override fun onDestroy() {
         _mBinding = null

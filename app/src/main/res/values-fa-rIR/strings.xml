@@ -27,4 +27,10 @@
     <string name="fill_edit_title">لطفا عنوان را کامل وارد کنید.</string>
     <string name="note_tittle">عنوان یادداشت</string>
     <string name="item_count">"حاوی %d یادداشت "</string>
+    <string name="note">یادداشت</string>
+    <string name="copy">کپی کردن</string>
+    <string name="paste">پیست کردن</string>
+    <string name="bold">بولد کردن</string>
+    <string name="italic">ایتالیک کردن</string>
+    <string name="note_recycler_view_is_empty">یادداشتی موجود نیست</string>
 </resources>
