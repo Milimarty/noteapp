@@ -36,7 +36,7 @@ And for dependency injection, I used hilt.
 
 Database UML :
 
-![](./database_uml.PNG)
+![](./database_uml.png)
 
 
 
