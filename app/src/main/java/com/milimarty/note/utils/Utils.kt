@@ -16,20 +16,6 @@ object Utils {
         context.resources.displayMetrics
     )
 
-    /**
-     * use to change app language
-     */
-    fun changeAppLanguage(context: Context, language: String): Context? {
-        var _context = context
-        val locale = Locale(language)
-        Locale.setDefault(locale)
-        val res = _context.resources
-        val config = Configuration(res.configuration)
-        config.setLocale(locale)
-        _context = _context.createConfigurationContext(config)
-        return _context
-    }
-
 
     fun fromHtml(source: String?): Spanned {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {

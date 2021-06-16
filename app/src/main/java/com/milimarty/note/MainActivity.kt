@@ -1,13 +1,16 @@
 package com.milimarty.note
 
+import android.app.Activity
 import android.os.Bundle
 import android.view.Menu
+import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.core.app.ActivityCompat
 import com.milimarty.note.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class MainActivity : BaseActivity() {
+class MainActivity : AppCompatActivity() {
 
     private var _mBinding: ActivityMainBinding? = null
     private val mBinding
@@ -29,7 +32,9 @@ class MainActivity : BaseActivity() {
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Light)
         super.onCreate(savedInstanceState)
+
         _mBinding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(mBinding.root)
         init()
