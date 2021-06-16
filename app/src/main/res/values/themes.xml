@@ -45,10 +45,9 @@
         <item name="popup_menu_divider_color">@color/white_lilac</item>
 
     </style>
-    <style name="Fab" parent="@style/Widget.MaterialComponents.FloatingActionButton">
-        <item name="android:tint">@color/white</item>
-        <item name="srcCompat">@drawable/ic_delete</item>
-        <item name="tint">@color/white</item>
+
+    <style name="SplashTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash_screen_background</item>
     </style>
 
 
