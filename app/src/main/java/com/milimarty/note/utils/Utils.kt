@@ -2,6 +2,7 @@ package com.milimarty.note.utils
 
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Build
 import android.text.Html
 import android.text.Spanned
